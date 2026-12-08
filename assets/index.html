@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Work Order Assembler</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="shortcut icon" href="icon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Initial Loading Overlay -->
+    <div id="app-loading-overlay">
+        <img src="icon.png" class="loading-logo" alt="App Logo">
+        <div class="spinner"></div>
+        <span id="loading-msg">Starting Production Work Order Assembler…</span>
+    </div>
+
+    <div id="app-shell">
+        <!-- Global Header -->
+        <header class="topbar">
+            <div class="topbar__brand">
+                <img src="icon.png" class="topbar__logo" alt="Logo">
+                <div>
+                    <h1 class="topbar__title">Production Work Order Assembler</h1>
+                    <p class="topbar__subtitle">Automated PDF Extraction, Deduplication &amp; Print-Ready Packet Assembly</p>
+                </div>
+            </div>
+            <div class="topbar__meta">
+                <span id="pill-google-status" class="status-pill status-pill--muted" title="Google Sheets/Drive status">Offline Mode</span>
+                <span id="pill-ocr-status" class="status-pill status-pill--muted" title="Tesseract OCR status">OCR: Checking…</span>
+                <span id="pill-version" class="version-pill">v1.0.0</span>
+            </div>
+        </header>
+
+        <!-- ============================================================
+             SCREEN 1: UNIFIED CONFIGURATION & INPUT SCREEN
+             ============================================================ -->
+        <main id="input-screen" class="screen active">
+            <div class="setup-container">
+                <div class="setup-grid">
+                    <!-- Column 1: Order Input -->
+                    <section class="panel-card">
+                        <div class="panel-card__header">
+                            <div>
+                                <h2 class="panel-card__title">1. Order Input</h2>
+                                <p class="panel-card__desc">Enter Order IDs manually, load a Google Sheets preset, or try an offline demo scenario.</p>
+                            </div>
+                            <!-- Sample Scenario Dropdown -->
+                            <div class="dropdown" id="sample-dropdown">
+                                <button type="button" id="btn-sample-menu" class="btn btn--accent btn--sm">
+                                    📁 Load Sample Data ▾
+                                </button>
+                                <div class="dropdown__menu" id="sample-menu">
+                                    <!-- Populated dynamically from backend scenarios -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Scenario Banner -->
+                        <div id="scenario-banner" class="info-banner hidden">
+                            <span id="scenario-banner-text"></span>
+                            <button type="button" id="btn-clear-scenario" class="banner-close" title="Dismiss">&times;</button>
+                        </div>
+
+                        <!-- Source Mode Switch -->
+                        <div class="segmented-control" role="tablist">
+                            <button type="button" class="segmented-btn active" data-input-mode="manual" id="tab-manual-input">
+                                ✏️ Manual Input
+                            </button>
+                            <button type="button" class="segmented-btn" data-input-mode="sheets" id="tab-sheets-input">
+                                📊 Google Sheets
+                            </button>
+                        </div>
+
+                        <!-- Manual Input Box -->
+                        <div id="manual-input-panel" class="input-panel">
+                            <div class="field-label-row">
+                                <label for="manual-orders-textarea" class="field-label">Order IDs (1 per line)</label>
+                                <span id="manual-order-count" class="count-badge">0 orders</span>
+                            </div>
+                            <textarea id="manual-orders-textarea" class="order-textarea" rows="11"
+                                placeholder="ORD-10001-1&#10;ORD-10001-2, SPEC-8802&#10;ORD-10002-1"></textarea>
+                            <p class="field-hint">
+                                Tip: Add an optional second column separated by comma or tab (<code>Order ID, Spec Key</code>) when specification files use a separate drawing/job code.
+                            </p>
+                        </div>
+
+                        <!-- Google Sheets Preset Panel -->
+                        <div id="sheets-input-panel" class="input-panel hidden">
+                            <div id="sheets-not-configured" class="empty-notice hidden">
+                                <strong>Google Sheets is not configured.</strong>
+                                <p>Copy <code>config/service_account.json.example</code> to <code>config/service_account.json</code> and set <code>GOOGLE_SPREADSHEET_ID</code> in <code>.env</code>, or use Manual Input / Sample Data.</p>
+                            </div>
+                            <div id="sheets-configured-controls">
+                                <div class="field-group">
+                                    <label for="preset-select" class="field-label">User Preset</label>
+                                    <select id="preset-select" class="select-input">
+                                        <option value="">-- Select a preset --</option>
+                                    </select>
+                                </div>
+                                <div class="preset-preview-box">
+                                    <div class="field-label-row">
+                                        <span class="field-label">Loaded Orders</span>
+                                        <span id="sheets-order-count" class="count-badge">0 orders</span>
+                                    </div>
+                                    <div class="mini-table-wrap">
+                                        <table class="mini-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Order ID</th>
+                                                    <th>Spec Key</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="sheets-orders-tbody">
+                                                <tr><td colspan="3" class="text-muted text-center">Select a preset to preview orders.</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Column 2: Document Folders & Flags -->
+                    <section class="panel-card">
+                        <div class="panel-card__header">
+                            <div>
+                                <h2 class="panel-card__title">2. Document Folders &amp; Detection Flags</h2>
+                                <p class="panel-card__desc">Configure where source PDFs live and how pages are isolated, matched, and deduplicated.</p>
+                            </div>
+                        </div>
+
+                        <!-- Order Info Folder Card -->
+                        <div class="folder-card">
+                            <div class="folder-card__top">
+                                <span class="folder-badge folder-badge--blue">Order Info Folder</span>
+                                <label class="toggle-chip" title="Fetch files from a Google Drive folder URL instead of local/UNC disk">
+                                    <input type="checkbox" id="flag-oi-drive">
+                                    <span>☁ Google Drive</span>
+                                </label>
+                            </div>
+                            <div class="path-row">
+                                <input type="text" id="input-oi-folder" class="text-input"
+                                    placeholder="Local/UNC folder path (e.g. C:\Orders or \\server\orders) or Drive URL">
+                                <button type="button" class="btn btn--ghost btn--sm" id="btn-browse-oi">Browse</button>
+                            </div>
+                            <div class="flags-grid">
+                                <div class="flag-select-wrap">
+                                    <label for="select-oi-method" class="flag-label">Scan Method</label>
+                                    <select id="select-oi-method" class="select-input select-input--sm">
+                                        <option value="barcode_text" selected>Barcode → Text (Auto)</option>
+                                        <option value="barcode">Barcode Only (1D)</option>
+                                        <option value="text">Text Only</option>
+                                    </select>
+                                </div>
+                                <label class="flag-checkbox" title="Multi-page range scan: captures the order's start barcode page and all continuation pages until the next order barcode appears">
+                                    <input type="checkbox" id="flag-oi-boundary">
+                                    <span>
+                                        <strong>Boundary Scan</strong>
+                                        <small>Multi-page range</small>
+                                    </span>
+                                </label>
+                                <label class="flag-checkbox" title="Fallback to Tesseract OCR (including 180° rotated pages) for image-only scanned PDFs">
+                                    <input type="checkbox" id="flag-oi-ocr">
+                                    <span>
+                                        <strong>OCR Fallback</strong>
+                                        <small>Scanned / 180°</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Specifications Folder Card -->
+                        <div class="folder-card">
+                            <div class="folder-card__top">
+                                <span class="folder-badge folder-badge--emerald">Specifications Folder</span>
+                                <label class="toggle-chip" title="Fetch files from a Google Drive folder URL instead of local/UNC disk">
+                                    <input type="checkbox" id="flag-sp-drive">
+                                    <span>☁ Google Drive</span>
+                                </label>
+                            </div>
+                            <div class="path-row">
+                                <input type="text" id="input-sp-folder" class="text-input"
+                                    placeholder="Local/UNC folder path or Google Drive URL">
+                                <button type="button" class="btn btn--ghost btn--sm" id="btn-browse-sp">Browse</button>
+                            </div>
+                            <div class="flags-grid flags-grid--two">
+                                <label class="flag-checkbox" title="Include all pages of the matched specification file directly without per-page scanning">
+                                    <input type="checkbox" id="flag-sp-entire">
+                                    <span>
+                                        <strong>Entire File</strong>
+                                        <small>Extract all pages</small>
+                                    </span>
+                                </label>
+                                <label class="flag-checkbox" title="Remove contiguous repeated EAN-13 / SKU pages using O(K log(N/K)) Cluster-Jump search">
+                                    <input type="checkbox" id="flag-sp-dedup">
+                                    <span>
+                                        <strong>Deduplicate Pages</strong>
+                                        <small>Cluster-Jump EAN-13</small>
+                                    </span>
+                                </label>
+                            </div>
+                            <div id="sp-scan-controls" class="flags-grid flags-grid--two mt-sm">
+                                <div class="flag-select-wrap">
+                                    <label for="select-sp-method" class="flag-label">Scan Method</label>
+                                    <select id="select-sp-method" class="select-input select-input--sm">
+                                        <option value="text" selected>Text-Based</option>
+                                        <option value="barcode">Barcode (1D)</option>
+                                        <option value="text_barcode">Auto (Text → Barcode)</option>
+                                    </select>
+                                </div>
+                                <label class="flag-checkbox" title="Fallback to Tesseract OCR when specification PDFs are scanned images">
+                                    <input type="checkbox" id="flag-sp-ocr">
+                                    <span>
+                                        <strong>OCR Fallback</strong>
+                                        <small>Scanned specs</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Output Folder -->
+                        <div class="folder-card folder-card--compact">
+                            <div class="folder-card__top">
+                                <span class="folder-badge folder-badge--slate">Output Folder</span>
+                            </div>
+                            <div class="path-row">
+                                <input type="text" id="input-output-folder" class="text-input"
+                                    placeholder="Destination folder for assembled PDF packets">
+                                <button type="button" class="btn btn--ghost btn--sm" id="btn-browse-output">Browse</button>
+                            </div>
+                        </div>
+
+                        <div id="input-error-box" class="error-banner hidden"></div>
+
+                        <div class="action-bar">
+                            <button type="button" id="btn-open-manual" class="btn btn--secondary">
+                                👁 Manual Workspace (Fetch)
+                            </button>
+                            <button type="button" id="btn-run-auto" class="btn btn--primary">
+                                ▶ Auto Detect &amp; Assemble
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- ============================================================
+             SCREEN 2: AUTO DETECT RESULTS, PREVIEW & EXPORT
+             ============================================================ -->
+        <main id="results-screen" class="screen">
+            <div class="sub-toolbar">
+                <button type="button" id="btn-results-back" class="btn btn--ghost btn--sm">← Back to Setup</button>
+                <div class="results-stats">
+                    <span class="stat-pill" id="stat-matched">0 / 0 Orders Matched</span>
+                    <span class="stat-pill" id="stat-pages">0 Pages</span>
+                    <span class="stat-pill stat-pill--accent" id="stat-elapsed">0.0s</span>
+                </div>
+                <div></div>
+            </div>
+
+            <div class="results-layout">
+                <!-- Left: Summary Table -->
+                <section class="results-table-panel">
+                    <div id="results-warnings" class="warning-banner hidden"></div>
+
+                    <div class="table-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Spec Key</th>
+                                    <th>Order Info</th>
+                                    <th>Specifications</th>
+                                    <th>Total</th>
+                                    <th>Inspect</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="export-card">
+                        <div class="export-modes">
+                            <label class="radio-card">
+                                <input type="radio" name="auto-export-mode" value="merge" checked>
+                                <span>
+                                    <strong>Merge — 1 Combined PDF</strong>
+                                    <small>All work orders in sequence for single-click printing</small>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="auto-export-mode" value="split">
+                                <span>
+                                    <strong>Split — 1 PDF per Order</strong>
+                                    <small>Separate PDF packet named by Order ID</small>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="progress-track hidden" id="auto-export-progress">
+                            <div class="progress-fill" id="auto-export-progress-fill"></div>
+                        </div>
+                        <button type="button" id="btn-auto-export" class="btn btn--success btn--lg">
+                            💾 Export Print-Ready PDF
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Right: Instant In-RAM Preview Drawer -->
+                <aside class="preview-panel">
+                    <div class="preview-panel__header">
+                        <div>
+                            <h3 class="preview-panel__title" id="preview-title">Instant Packet Preview</h3>
+                            <p class="preview-panel__sub" id="preview-subtitle">Click Preview on any order row to inspect assembled pages directly from RAM.</p>
+                        </div>
+                    </div>
+                    <div id="preview-grid" class="preview-grid">
+                        <div class="empty-state">Select an order on the left to inspect its extracted pages before printing.</div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- ============================================================
+             SCREEN 3: MANUAL 3-PANEL WORKSPACE (Split.js + SortableJS)
+             ============================================================ -->
+        <main id="workspace-screen" class="screen">
+            <div class="sub-toolbar">
+                <button type="button" id="btn-workspace-back" class="btn btn--ghost btn--sm">← Back to Setup</button>
+                <div class="workspace-toolbar-info">
+                    <strong id="ws-active-order">No Order Selected</strong>
+                    <span id="ws-file-summary" class="text-muted"></span>
+                </div>
+                <span class="text-muted text-sm">Drag pages in the Assembly Queue to reorder</span>
+            </div>
+
+            <div class="workspace-split" id="workspace-split">
+                <!-- Pane 1: Orders List -->
+                <aside class="ws-pane" id="ws-pane-orders">
+                    <div class="ws-pane__header">
+                        <h3>Orders</h3>
+                        <span id="ws-order-count" class="count-badge">0</span>
+                    </div>
+                    <div class="ws-search-wrap">
+                        <input type="text" id="ws-order-search" class="text-input text-input--sm" placeholder="Filter Order ID…">
+                    </div>
+                    <div id="ws-orders-list" class="ws-orders-list"></div>
+                </aside>
+
+                <!-- Pane 2: Source Page Thumbnails -->
+                <section class="ws-pane" id="ws-pane-source">
+                    <div class="ws-pane__header">
+                        <div class="source-tabs" id="ws-source-tabs">
+                            <button type="button" class="source-tab active" data-doc-type="order_info">Order Info</button>
+                            <button type="button" class="source-tab" data-doc-type="specifications">Specifications</button>
+                        </div>
+                        <button type="button" id="btn-ws-add-all" class="btn btn--ghost btn--sm">+ Add All Pages</button>
+                    </div>
+                    <div id="ws-thumbnails-container" class="ws-thumbnails-container">
+                        <div class="empty-state">Select an order to browse PDF pages.</div>
+                    </div>
+                </section>
+
+                <!-- Pane 3: Assembly Queue & Export -->
+                <aside class="ws-pane" id="ws-pane-queue">
+                    <div class="ws-pane__header">
+                        <h3>Assembly Queue <span id="ws-queue-count" class="count-badge">0</span></h3>
+                        <button type="button" id="btn-ws-clear-queue" class="btn btn--ghost btn--sm">Clear</button>
+                    </div>
+                    <div id="ws-queue-list" class="ws-queue-list">
+                        <div class="empty-state">Click thumbnails to add pages to this order's packet.</div>
+                    </div>
+                    <div class="ws-export-footer">
+                        <div class="ws-mode-row">
+                            <label><input type="radio" name="ws-export-mode" value="merge" checked> Merge (1 PDF)</label>
+                            <label><input type="radio" name="ws-export-mode" value="split"> Split (per Order)</label>
+                        </div>
+                        <div class="progress-track hidden" id="ws-export-progress">
+                            <div class="progress-fill" id="ws-export-progress-fill"></div>
+                        </div>
+                        <button type="button" id="btn-ws-export" class="btn btn--success">💾 Export PDF</button>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- Waiting / Progress Modal -->
+    <div id="waiting-modal" class="modal-backdrop hidden">
+        <div class="modal-card modal-card--sm">
+            <div class="spinner"></div>
+            <h3 id="waiting-title">Running Auto Detect…</h3>
+            <p id="waiting-message" class="text-muted">Scanning folders and analyzing PDF pages…</p>
+            <div class="progress-track mt-md">
+                <div class="progress-fill" id="waiting-progress-fill"></div>
+            </div>
+            <button type="button" id="btn-cancel-detect" class="btn btn--ghost mt-md">Cancel</button>
+        </div>
+    </div>
+
+    <!-- High-Res Lightbox Modal -->
+    <div id="lightbox-modal" class="modal-backdrop hidden">
+        <div class="lightbox-box">
+            <div class="lightbox-toolbar">
+                <span id="lightbox-caption">Page Preview</span>
+                <div class="lightbox-actions">
+                    <button type="button" id="btn-lb-zoom-out" class="btn btn--ghost btn--sm">−</button>
+                    <button type="button" id="btn-lb-zoom-in" class="btn btn--ghost btn--sm">+</button>
+                    <button type="button" id="btn-lb-rotate" class="btn btn--ghost btn--sm">↻ Rotate</button>
+                    <button type="button" id="btn-lb-close" class="btn btn--ghost btn--sm">&times; Close</button>
+                </div>
+            </div>
+            <div class="lightbox-stage">
+                <img id="lightbox-img" alt="High-resolution PDF page preview">
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="vendor/split.min.js"></script>
+    <script src="vendor/sortable.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

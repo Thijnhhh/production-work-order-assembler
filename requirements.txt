@@ -1,0 +1,12 @@
+# Runtime dependencies
+bottle>=0.13.0
+google-auth>=2.35.0
+pillow>=11.0.0
+pymupdf>=1.25.0
+pytesseract>=0.3.13
+pywebview>=6.0.0
+pyzbar>=0.1.9
+requests>=2.32.0
+
+# Testing
+pytest>=8.0.0

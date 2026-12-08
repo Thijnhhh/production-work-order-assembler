@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 436" width="1120" height="436" role="img" aria-label="So sánh quy trình Trước và Sau">
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="1118" height="434" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Quy trình chuẩn bị Lệnh Sản Xuất: Trước &amp; Sau</text>
+  <text x="32" y="59" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748B">Tự động hóa thao tác tìm file, lọc trang và ghép bộ tài liệu in hằng ngày thành 1 lần bấm</text>
+
+  <!-- LEFT PANEL: BEFORE -->
+  <rect x="28" y="78" width="484" height="332" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+  <path d="M 40 78 L 500 78 Q 512 78 512 90 L 512 124 L 28 124 L 28 90 Q 28 78 40 78 Z" fill="#FEF2F2"/>
+  <line x1="28" y1="124" x2="512" y2="124" stroke="#FECACA" stroke-width="1"/>
+  <text x="48" y="107" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#991B1B">Trước đây: Làm thủ công</text>
+  <rect x="366" y="90" width="128" height="24" rx="12" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="430" y="106" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">2–4 tiếng / ngày</text>
+
+  <!-- Before Step 1 -->
+  <rect x="46" y="138" width="448" height="54" rx="8" fill="#FFF8F8" stroke="#FECACA" stroke-width="1"/>
+  <circle cx="70" cy="165" r="13" fill="#DC2626"/>
+  <text x="70" y="169" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="94" y="160" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Tự tìm từng file PDF trên nhiều thư mục</text>
+  <text x="94" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Mở từng ổ mạng chung NAS và Google Drive để tìm file theo mã đơn</text>
+  <line x1="70" y1="192" x2="70" y2="201" stroke="#CBD5E1" stroke-width="1.8"/>
+  <polygon points="66,199 74,199 70,205" fill="#94A3B8"/>
+
+  <!-- Before Step 2 -->
+  <rect x="46" y="206" width="448" height="54" rx="8" fill="#FFF8F8" stroke="#FECACA" stroke-width="1"/>
+  <circle cx="70" cy="233" r="13" fill="#DC2626"/>
+  <text x="70" y="237" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="94" y="228" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Mở file hàng trăm trang và dò bằng mắt</text>
+  <text x="94" y="246" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Tự soi trang đầu–cuối của từng đơn, tự xử lý trang scan ngược</text>
+  <line x1="70" y1="260" x2="70" y2="269" stroke="#CBD5E1" stroke-width="1.8"/>
+  <polygon points="66,267 74,267 70,273" fill="#94A3B8"/>
+
+  <!-- Before Step 3 -->
+  <rect x="46" y="274" width="448" height="54" rx="8" fill="#FFF8F8" stroke="#FECACA" stroke-width="1"/>
+  <circle cx="70" cy="301" r="13" fill="#DC2626"/>
+  <text x="70" y="305" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="94" y="296" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Tự lọc bỏ trang bản vẽ trùng lặp</text>
+  <text x="94" y="314" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Rất dễ bỏ sót trang hoặc chọn nhầm các mã gần giống (-1 vs -10)</text>
+  <line x1="70" y1="328" x2="70" y2="337" stroke="#CBD5E1" stroke-width="1.8"/>
+  <polygon points="66,335 74,335 70,341" fill="#94A3B8"/>
+
+  <!-- Before Step 4 -->
+  <rect x="46" y="342" width="448" height="54" rx="8" fill="#FFF8F8" stroke="#FECACA" stroke-width="1"/>
+  <circle cx="70" cy="369" r="13" fill="#DC2626"/>
+  <text x="70" y="373" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="94" y="364" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Bấm in từng file rời rồi xếp tay thành bộ</text>
+  <text x="94" y="382" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Lặp lại lệnh in nhiều lần cho từng tài liệu và tự kẹp thành bộ lệnh</text>
+
+  <!-- CENTER CONNECTOR -->
+  <rect x="522" y="210" width="76" height="26" rx="13" fill="#4F46E5"/>
+  <text x="560" y="227" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">TỰ ĐỘNG</text>
+  <line x1="520" y1="252" x2="592" y2="252" stroke="#4F46E5" stroke-width="2.6"/>
+  <polygon points="589,246 601,252 589,258" fill="#4F46E5"/>
+
+  <!-- RIGHT PANEL: AFTER -->
+  <rect x="608" y="78" width="484" height="332" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  <path d="M 620 78 L 1080 78 Q 1092 78 1092 90 L 1092 124 L 608 124 L 608 90 Q 608 78 620 78 Z" fill="#ECFDF5"/>
+  <line x1="608" y1="124" x2="1092" y2="124" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="628" y="107" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#065F46">Sau này: Tự động hóa bằng Tool</text>
+  <rect x="944" y="90" width="130" height="24" rx="12" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="1009" y="106" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#047857">Chỉ mất vài phút</text>
+
+  <!-- After Step 1 -->
+  <rect x="626" y="138" width="448" height="54" rx="8" fill="#F5F7FF" stroke="#C7D2FE" stroke-width="1"/>
+  <circle cx="650" cy="165" r="13" fill="#4F46E5"/>
+  <text x="650" y="169" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="674" y="160" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Nạp danh sách Order ID (Tay / Google Sheets)</text>
+  <text x="674" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Hỗ trợ 1 cột Order ID hoặc 2 cột (Order ID, Spec Key)</text>
+  <line x1="650" y1="192" x2="650" y2="201" stroke="#A5B4FC" stroke-width="1.8"/>
+  <polygon points="646,199 654,199 650,205" fill="#4F46E5"/>
+
+  <!-- After Step 2 -->
+  <rect x="626" y="206" width="448" height="54" rx="8" fill="#F5F7FF" stroke="#C7D2FE" stroke-width="1"/>
+  <circle cx="650" cy="233" r="13" fill="#4F46E5"/>
+  <text x="650" y="237" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="674" y="228" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">1 nút bấm tự tìm file &amp; bóc tách trang</text>
+  <text x="674" y="246" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Quét đa luồng, Barcode/Text/OCR xoay 180°, Boundary &amp; lọc trùng</text>
+  <line x1="650" y1="260" x2="650" y2="269" stroke="#A5B4FC" stroke-width="1.8"/>
+  <polygon points="646,267 654,267 650,273" fill="#4F46E5"/>
+
+  <!-- After Step 3 -->
+  <rect x="626" y="274" width="448" height="54" rx="8" fill="#F5F7FF" stroke="#C7D2FE" stroke-width="1"/>
+  <circle cx="650" cy="301" r="13" fill="#4F46E5"/>
+  <text x="650" y="305" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="674" y="296" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Xem trước tức thì từ RAM để kiểm tra</text>
+  <text x="674" y="314" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Duyệt nhanh từng trang đã ghép và phóng to Lightbox trước khi in</text>
+  <line x1="650" y1="328" x2="650" y2="337" stroke="#6EE7B7" stroke-width="1.8"/>
+  <polygon points="646,335 654,335 650,341" fill="#059669"/>
+
+  <!-- After Step 4 -->
+  <rect x="626" y="342" width="448" height="54" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.3"/>
+  <circle cx="650" cy="369" r="13" fill="#059669"/>
+  <text x="650" y="373" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="674" y="364" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#065F46">Xuất 1 file PDF duy nhất &amp; bấm in 1 lần</text>
+  <text x="674" y="382" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#047857">Ghép vector chuẩn bằng PyMuPDF (Gộp 1 file hoặc tách từng đơn)</text>
+</svg>

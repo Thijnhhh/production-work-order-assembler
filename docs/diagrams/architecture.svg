@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 496" width="1120" height="496" role="img" aria-label="System Architecture Diagram">
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="1118" height="494" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="30" y="36" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">System Architecture (Hybrid Desktop–Web)</text>
+
+  <!-- LAYER 1: PRESENTATION -->
+  <rect x="28" y="72" width="1064" height="88" rx="12" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.3"/>
+  <text x="44" y="92" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA">PRESENTATION LAYER — PYWEBVIEW (EDGE CHROMIUM WEBVIEW2)</text>
+
+  <rect x="44"  y="102" width="320" height="46" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="58"  y="121" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Single-Module UI Layout</text>
+  <text x="58"  y="138" font-family="Consolas, monospace" font-size="11" fill="#4F46E5">assets/index.html + assets/styles.css</text>
+
+  <rect x="382" y="102" width="364" height="46" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="396" y="121" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Frontend Controller &amp; State</text>
+  <text x="396" y="138" font-family="Consolas, monospace" font-size="11" fill="#4F46E5">assets/app.js (Flags, Preview, Lightbox)</text>
+
+  <rect x="764" y="102" width="312" height="46" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="778" y="121" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Interactive Workspace Libs</text>
+  <text x="778" y="138" font-family="Consolas, monospace" font-size="11" fill="#4F46E5">assets/vendor/ (Split.js + SortableJS)</text>
+
+  <!-- Connector 1 <-> 2 -->
+  <line x1="290" y1="168" x2="290" y2="188" stroke="#4F46E5" stroke-width="2"/>
+  <polygon points="285,170 295,170 290,161" fill="#4F46E5"/>
+  <text x="304" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#4338CA">Static Assets &amp; /temp/*.jpg</text>
+
+  <line x1="720" y1="168" x2="720" y2="181" stroke="#4F46E5" stroke-width="2"/>
+  <polygon points="715,170 725,170 720,161" fill="#4F46E5"/>
+  <polygon points="715,179 725,179 720,188" fill="#4F46E5"/>
+  <text x="734" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#4338CA">window.pywebview.api &lt;—&gt; evaluate_js()</text>
+
+  <!-- LAYER 2: IPC & HOST -->
+  <rect x="28" y="190" width="1064" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="44" y="210" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155">LOCAL HOST &amp; IPC BRIDGE LAYER</text>
+
+  <rect x="44"  y="218" width="498" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="58"  y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Bottle Local WSGI Server</text>
+  <text x="236" y="236" font-family="Consolas, monospace" font-size="11" fill="#4F46E5">main.py</text>
+  <text x="58"  y="251" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Serves static frontend + session JPEG thumbnails from %TEMP%</text>
+
+  <rect x="560" y="218" width="516" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="574" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">BridgeApi Async Dispatcher</text>
+  <text x="764" y="236" font-family="Consolas, monospace" font-size="11" fill="#4F46E5">backend/bridge.py</text>
+  <text x="574" y="251" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Runs long tasks on daemon threads; pushes live progress events to JS</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="560" y1="270" x2="560" y2="285" stroke="#475569" stroke-width="2"/>
+  <polygon points="555,283 565,283 560,292" fill="#475569"/>
+
+  <!-- LAYER 3: CORE ENGINE -->
+  <rect x="28" y="294" width="1064" height="86" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3"/>
+  <text x="44" y="314" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#065F46">CORE PYTHON PROCESSING ENGINE</text>
+
+  <rect x="44"  y="324" width="246" height="46" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="56"  y="343" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Unified Flag Detector</text>
+  <text x="56"  y="359" font-family="Consolas, monospace" font-size="11" fill="#059669">pdf_detector.py</text>
+  <text x="166" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">· pyzbar + OCR</text>
+
+  <rect x="306" y="324" width="246" height="46" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="318" y="343" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Cluster-Jump Dedup</text>
+  <text x="318" y="359" font-family="Consolas, monospace" font-size="11" fill="#059669">pdf_deduplicator.py</text>
+  <text x="454" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">· O(K log N/K)</text>
+
+  <rect x="568" y="324" width="246" height="46" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="580" y="343" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Vector PDF &amp; RAM Cache</text>
+  <text x="580" y="359" font-family="Consolas, monospace" font-size="11" fill="#059669">pdf_processor.py</text>
+  <text x="698" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">· PyMuPDF fitz</text>
+
+  <rect x="830" y="324" width="246" height="46" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="842" y="343" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Offline Demo Loader</text>
+  <text x="842" y="359" font-family="Consolas, monospace" font-size="11" fill="#059669">sample_service.py</text>
+  <text x="966" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">· 3 scenarios</text>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="280" y1="380" x2="280" y2="395" stroke="#475569" stroke-width="2"/>
+  <polygon points="275,393 285,393 280,402" fill="#475569"/>
+  <line x1="840" y1="380" x2="840" y2="395" stroke="#475569" stroke-width="2"/>
+  <polygon points="835,393 845,393 840,402" fill="#475569"/>
+
+  <!-- LAYER 4: DATA & STORAGE -->
+  <rect x="28" y="404" width="1064" height="78" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3"/>
+  <text x="44" y="423" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">DATA &amp; STORAGE ACCESS LAYER</text>
+
+  <rect x="44"  y="431" width="334" height="42" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1"/>
+  <text x="58"  y="448" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">File Resolver</text>
+  <text x="150" y="448" font-family="Consolas, monospace" font-size="11" fill="#B45309">file_resolver.py</text>
+  <text x="58"  y="463" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">32-thread local/UNC crawler + Drive v3 parallel download</text>
+
+  <rect x="394" y="431" width="334" height="42" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1"/>
+  <text x="408" y="448" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Google Sheets Client</text>
+  <text x="556" y="448" font-family="Consolas, monospace" font-size="11" fill="#B45309">sheets_service.py</text>
+  <text x="408" y="463" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Optional Sheets v4 presets &amp; 1/2-col Order ID ingestion</text>
+
+  <rect x="744" y="431" width="332" height="42" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1"/>
+  <text x="758" y="448" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Standard Google Auth</text>
+  <text x="908" y="448" font-family="Consolas, monospace" font-size="11" fill="#B45309">google_client.py</text>
+  <text x="758" y="463" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">google-auth ServiceAccount + thread-local AuthorizedSession</text>
+</svg>

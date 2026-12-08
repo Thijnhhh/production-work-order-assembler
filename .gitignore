@@ -1,0 +1,28 @@
+# Secrets & local environment config (NEVER commit real credentials)
+config/service_account.json
+.env
+
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.log
+
+# Sample data generated outputs (keep synthetic input PDFs committed for instant demo)
+sample_data/*/output/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+.DS_Store

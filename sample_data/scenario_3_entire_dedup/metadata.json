@@ -1,0 +1,25 @@
+{
+  "title": "Scenario 3: Entire Spec File + Auto Deduplicate",
+  "description": "Extracts the entire matched specification pack (ignoring decoy ORD-30001-10) and deduplicates 24 contiguous EAN-13 pages down to 3 unique SKUs.",
+  "entries": [
+    {
+      "orderId": "ORD-30001-1",
+      "specKey": ""
+    }
+  ],
+  "options": {
+    "order_info": {
+      "is_drive": false,
+      "method": "barcode_text",
+      "boundary_scan": false,
+      "ocr_enabled": false
+    },
+    "specifications": {
+      "is_drive": false,
+      "entire_file": true,
+      "dedup_enabled": true,
+      "method": "text_barcode",
+      "ocr_enabled": false
+    }
+  }
+}

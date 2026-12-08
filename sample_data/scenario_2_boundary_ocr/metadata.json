@@ -1,0 +1,29 @@
+{
+  "title": "Scenario 2: Boundary Range Scan + OCR Fallback",
+  "description": "Scans pure-image PDFs: captures 3-page continuation ranges via Boundary Scan and detects 180\u00b0 rotated pages via OCR/Barcode fallback.",
+  "entries": [
+    {
+      "orderId": "ORD-20001-1",
+      "specKey": ""
+    },
+    {
+      "orderId": "ORD-20001-2",
+      "specKey": ""
+    }
+  ],
+  "options": {
+    "order_info": {
+      "is_drive": false,
+      "method": "barcode_text",
+      "boundary_scan": true,
+      "ocr_enabled": true
+    },
+    "specifications": {
+      "is_drive": false,
+      "entire_file": false,
+      "dedup_enabled": false,
+      "method": "text_barcode",
+      "ocr_enabled": true
+    }
+  }
+}

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 432" width="1120" height="432" role="img" aria-label="4-Step Unified Processing Pipeline">
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="1118" height="430" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="30" y="38" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">4-Step Unified Processing Pipeline</text>
+  <text x="30" y="59" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#64748B">One configurable engine handling local/UNC shares, Google Drive, Barcode/Text/OCR scanning, and Cluster-Jump deduplication</text>
+
+  <!-- Stage Header Pills -->
+  <rect x="28"  y="78" width="224" height="26" rx="13" fill="#334155"/>
+  <text x="140" y="95" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">STEP 1 · ORDER INPUT</text>
+
+  <rect x="292" y="78" width="232" height="26" rx="13" fill="#2563EB"/>
+  <text x="408" y="95" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">STEP 2 · FILE DISCOVERY</text>
+
+  <rect x="564" y="78" width="268" height="26" rx="13" fill="#4F46E5"/>
+  <text x="698" y="95" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">STEP 3 · DETECTION &amp; DEDUP</text>
+
+  <rect x="872" y="78" width="220" height="26" rx="13" fill="#059669"/>
+  <text x="982" y="95" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">STEP 4 · REVIEW &amp; EXPORT</text>
+
+  <!-- STAGE 1 CARDS -->
+  <rect x="28" y="118" width="224" height="82" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="44" y="142" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Manual Order Input</text>
+  <text x="44" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Paste 1-col Order IDs or</text>
+  <text x="44" y="179" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">2-col (Order ID, Spec Key)</text>
+
+  <rect x="28" y="214" width="224" height="82" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="44" y="238" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Google Sheets Preset</text>
+  <text x="44" y="258" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Optional Sheets API v4 via</text>
+  <text x="44" y="275" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">standard google-auth client</text>
+
+  <rect x="28" y="310" width="224" height="82" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/>
+  <text x="44" y="334" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#312E81">Offline Sample Data</text>
+  <text x="44" y="354" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#4338CA">3 built-in synthetic scenarios</text>
+  <text x="44" y="371" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#4338CA">with zero Cloud setup needed</text>
+
+  <!-- Connectors Step 1 -> Step 2 -->
+  <path d="M 252 159 L 270 159 L 270 183 L 284 183" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="282,178 291,183 282,188" fill="#2563EB"/>
+  <path d="M 252 255 L 270 255 L 270 183" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 252 255 L 270 255 L 270 327 L 284 327" fill="none" stroke="#059669" stroke-width="2"/>
+  <polygon points="282,322 291,327 282,332" fill="#059669"/>
+  <path d="M 252 351 L 270 351 L 270 327" fill="none" stroke="#059669" stroke-width="2"/>
+
+  <!-- STAGE 2 CARDS -->
+  <rect x="292" y="118" width="232" height="130" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="306" y="130" width="130" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="371" y="145" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">Order Info Folder</text>
+  <text x="306" y="174" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• 32-thread local/UNC scan</text>
+  <text x="306" y="193" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Google Drive v3 (Drive flag)</text>
+  <text x="306" y="212" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Parent-order batch lookup</text>
+  <text x="306" y="231" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Single-pass SMB preload</text>
+
+  <rect x="292" y="262" width="232" height="130" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+  <rect x="306" y="274" width="146" height="22" rx="11" fill="#D1FAE5"/>
+  <text x="379" y="289" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857">Specifications Folder</text>
+  <text x="306" y="318" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Match Spec Key / Order ID</text>
+  <text x="306" y="337" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Google Drive v3 (Drive flag)</text>
+  <text x="306" y="356" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Boundary-safe naming</text>
+  <text x="306" y="374" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">  (ignores -1 vs -10 decoys)</text>
+
+  <!-- Connectors Step 2 -> Step 3 -->
+  <line x1="524" y1="183" x2="555" y2="183" stroke="#2563EB" stroke-width="2.2"/>
+  <polygon points="553,178 563,183 553,188" fill="#2563EB"/>
+  <line x1="524" y1="327" x2="555" y2="327" stroke="#059669" stroke-width="2.2"/>
+  <polygon points="553,322 563,327 553,332" fill="#059669"/>
+
+  <!-- STAGE 3 CARDS -->
+  <rect x="564" y="118" width="268" height="130" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5"/>
+  <text x="580" y="142" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Order Info Page Scanner</text>
+  <text x="580" y="163" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• 1D Barcode &amp; Digital Text priority</text>
+  <text x="580" y="182" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Boundary Scan (multi-page range)</text>
+  <text x="580" y="201" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• OCR Fallback + 180° rotation retry</text>
+  <rect x="580" y="214" width="74" height="22" rx="6" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="617" y="229" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA">Barcode</text>
+  <rect x="660" y="214" width="84" height="22" rx="6" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="702" y="229" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA">Boundary</text>
+  <rect x="750" y="214" width="64" height="22" rx="6" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="782" y="229" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA">OCR</text>
+
+  <rect x="564" y="262" width="268" height="130" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5"/>
+  <text x="580" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Specifications Processor</text>
+  <text x="580" y="307" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Entire File mode or Page Scan</text>
+  <text x="580" y="326" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Cluster-Jump EAN-13 Deduplication</text>
+  <text x="580" y="344" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">  O(K log(N/K)) directly in RAM</text>
+  <rect x="580" y="358" width="78" height="22" rx="6" fill="#D1FAE5" stroke="#6EE7B7"/>
+  <text x="619" y="373" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#047857">Entire File</text>
+  <rect x="664" y="358" width="72" height="22" rx="6" fill="#D1FAE5" stroke="#6EE7B7"/>
+  <text x="700" y="373" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#047857">Dedup</text>
+  <rect x="742" y="358" width="74" height="22" rx="6" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="779" y="373" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA">Text/OCR</text>
+
+  <!-- Connectors Step 3 -> Step 4 -->
+  <path d="M 832 183 L 863 183" fill="none" stroke="#4F46E5" stroke-width="2.2"/>
+  <path d="M 832 327 L 852 327 L 852 183" fill="none" stroke="#4F46E5" stroke-width="2.2"/>
+  <polygon points="861,178 871,183 861,188" fill="#4F46E5"/>
+
+  <!-- STAGE 4 CARDS -->
+  <rect x="872" y="118" width="220" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="888" y="142" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Preview</text>
+  <text x="888" y="164" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Zero-I/O page preview</text>
+  <text x="888" y="183" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Lightbox zoom &amp; rotate</text>
+  <text x="888" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">• Manual 3-panel drag &amp;</text>
+  <text x="888" y="219" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#334155">  drop workspace override</text>
+
+  <line x1="982" y1="240" x2="982" y2="254" stroke="#059669" stroke-width="2.2"/>
+  <polygon points="977,252 987,252 982,261" fill="#059669"/>
+
+  <rect x="872" y="262" width="220" height="130" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="888" y="286" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#065F46">Print-Ready Export</text>
+  <text x="888" y="308" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#047857">• PyMuPDF vector merge</text>
+  <text x="888" y="327" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#047857">• Merge: 1 combined PDF</text>
+  <text x="888" y="346" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#047857">• Split: 1 PDF per Order</text>
+  <text x="888" y="365" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#047857">• Safe MAX_PATH &amp; lock</text>
+</svg>

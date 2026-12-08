@@ -1,0 +1,29 @@
+{
+  "title": "Scenario 1: Standard (Barcode + Text + Spec Key)",
+  "description": "Isolates work orders from a multi-order batch via 1D Barcode and matches specifications by Order ID or optional Spec Key.",
+  "entries": [
+    {
+      "orderId": "ORD-10001-1",
+      "specKey": ""
+    },
+    {
+      "orderId": "ORD-10001-2",
+      "specKey": "SPEC-8802"
+    }
+  ],
+  "options": {
+    "order_info": {
+      "is_drive": false,
+      "method": "barcode_text",
+      "boundary_scan": false,
+      "ocr_enabled": false
+    },
+    "specifications": {
+      "is_drive": false,
+      "entire_file": false,
+      "dedup_enabled": false,
+      "method": "text_barcode",
+      "ocr_enabled": false
+    }
+  }
+}
